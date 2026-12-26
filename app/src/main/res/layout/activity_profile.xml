@@ -55,7 +55,7 @@
             android:textColor="#183D29"
             android:textSize="18sp"
             android:padding="12dp"
-            android:background="#FFFFFF"
+            android:background="@drawable/bg_card"
             android:layout_marginBottom="18dp"/>
 
         <TextView
@@ -73,7 +73,7 @@
             android:textColor="#183D29"
             android:textSize="18sp"
             android:padding="12dp"
-            android:background="#FFFFFF"
+            android:background="@drawable/bg_card"
             android:layout_marginBottom="35dp"/>
 
         <Button

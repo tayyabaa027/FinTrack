@@ -1,7 +1,6 @@
 package com.example.personalexpensetracker;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
@@ -36,79 +35,37 @@ public class LoginActivity extends AppCompatActivity {
             if (email.isEmpty()) {
                 edtEmail.setError("Please enter your email");
                 edtEmail.requestFocus();
-            }
-            else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                 edtEmail.setError("Enter a valid email address");
                 edtEmail.requestFocus();
-            }
-            else if (password.isEmpty()) {
+            } else if (password.isEmpty()) {
                 edtPassword.setError("Please enter your password");
                 edtPassword.requestFocus();
-            }
-            else {
+            } else if (!UserStore.exists(this, email)) {
+                edtEmail.setError("Email is not registered");
+                edtEmail.requestFocus();
+            } else if (!UserStore.checkPassword(this, email, password)) {
+                edtPassword.setError("Incorrect password");
+                edtPassword.requestFocus();
+            } else {
+                UserStore.setLoggedIn(this, email);
 
-                // Get registered user details
-                SharedPreferences preferences =
-                        getSharedPreferences("FinTrackData", MODE_PRIVATE);
+                Toast.makeText(this, "Login successful!",
+                        Toast.LENGTH_SHORT).show();
 
-                String savedEmail = preferences.getString("email", null);
-                String savedPassword = preferences.getString("password", null);
-
-                // Check whether account exists
-                if (savedEmail == null || savedPassword == null) {
-
-                    Toast.makeText(
-                            LoginActivity.this,
-                            "Account not found! Please register first.",
-                            Toast.LENGTH_LONG
-                    ).show();
-
-                }
-                else if (!email.equalsIgnoreCase(savedEmail)) {
-
-                    edtEmail.setError("Email is not registered");
-                    edtEmail.requestFocus();
-
-                }
-                else if (!password.equals(savedPassword)) {
-
-                    edtPassword.setError("Incorrect password");
-                    edtPassword.requestFocus();
-
-                }
-                else {
-
-                    Toast.makeText(
-                            LoginActivity.this,
-                            "Login successful!",
-                            Toast.LENGTH_SHORT
-                    ).show();
-
-                    Intent intent = new Intent(
-                            LoginActivity.this,
-                            DashboardActivity.class
-                    );
-
-                    startActivity(intent);
-                    finish();
-                }
+                // Remove Splash and Login from the back stack
+                Intent intent = new Intent(this, DashboardActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
             }
         });
 
-        txtRegister.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    LoginActivity.this,
-                    RegisterActivity.class
-            );
-            startActivity(intent);
-        });
+        txtRegister.setOnClickListener(v ->
+                startActivity(new Intent(this, RegisterActivity.class)));
 
-        txtForgot.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    LoginActivity.this,
-                    ForgotpasswordActivity.class
-            );
-            startActivity(intent);
-        });
+        txtForgot.setOnClickListener(v ->
+                startActivity(new Intent(this, ForgotpasswordActivity.class)));
     }
 }

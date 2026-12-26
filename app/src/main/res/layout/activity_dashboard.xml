@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F4FBF6"
@@ -49,8 +50,7 @@
                 android:src="@android:drawable/ic_menu_myplaces"
                 android:backgroundTint="#D9EFE0"
                 android:background="@drawable/bg_logo"
-                android:contentDescription="Open Profile"
-                />
+                android:contentDescription="Open Profile"/>
 
         </LinearLayout>
 
@@ -91,7 +91,7 @@
 
         </LinearLayout>
 
-        <!-- Income and Expense -->
+        <!-- Income and Expenses -->
         <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -103,7 +103,7 @@
                 android:layout_height="wrap_content"
                 android:layout_columnWeight="1"
                 android:layout_marginEnd="6dp"
-                android:background="#FFFFFF"
+                android:background="@drawable/bg_card"
                 android:orientation="vertical"
                 android:padding="16dp">
 
@@ -131,7 +131,7 @@
                 android:layout_height="wrap_content"
                 android:layout_columnWeight="1"
                 android:layout_marginStart="6dp"
-                android:background="#FFFFFF"
+                android:background="@drawable/bg_card"
                 android:orientation="vertical"
                 android:padding="16dp">
 
@@ -196,7 +196,7 @@
 
         </GridLayout>
 
-        <!-- Transactions -->
+        <!-- Recent Transactions -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -207,49 +207,35 @@
             android:layout_marginTop="28dp"
             android:layout_marginBottom="12dp"/>
 
-        <LinearLayout
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerExpenses"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#FFFFFF"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never"
+            android:background="@android:color/transparent"/>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:gravity="center_vertical"
-                android:text="🛍  Groceries                 - Rs. 5,000"
-                android:textColor="#183D29"
-                android:textSize="14sp"/>
+        <TextView
+            android:id="@+id/txtEmptyRecent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="16dp"
+            android:text="No transactions yet."
+            android:textColor="#607568"
+            android:visibility="gone"/>
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#E5EEE7"/>
+        <Button
+            android:id="@+id/btnViewAll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="View All Transactions"
+            android:textAllCaps="false"
+            android:backgroundTint="#D9EFE0"
+            android:textColor="#075B35"/>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:gravity="center_vertical"
-                android:text="🚗  Transport                 - Rs. 2,000"
-                android:textColor="#183D29"
-                android:textSize="14sp"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#E5EEE7"/>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:gravity="center_vertical"
-                android:text="💰  Salary                    + Rs. 100,000"
-                android:textColor="#087A43"
-                android:textSize="14sp"/>
-
-        </LinearLayout>
-
+        <!-- Footer -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -261,4 +247,5 @@
             android:layout_marginBottom="15dp"/>
 
     </LinearLayout>
+
 </ScrollView>

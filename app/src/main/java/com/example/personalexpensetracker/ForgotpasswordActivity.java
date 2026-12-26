@@ -1,8 +1,6 @@
-
 package com.example.personalexpensetracker;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
@@ -34,47 +32,24 @@ public class ForgotpasswordActivity extends AppCompatActivity {
             if (email.isEmpty()) {
                 edtForgotEmail.setError("Please enter your email");
                 edtForgotEmail.requestFocus();
-            }
-            else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                 edtForgotEmail.setError("Enter a valid email");
                 edtForgotEmail.requestFocus();
-            }
-            else {
+            } else if (!UserStore.exists(this, email)) {
+                edtForgotEmail.setError("Email is not registered");
+                edtForgotEmail.requestFocus();
+            } else {
+                Toast.makeText(this, "Recovery request accepted!",
+                        Toast.LENGTH_LONG).show();
 
-                SharedPreferences preferences =
-                        getSharedPreferences("FinTrackData", MODE_PRIVATE);
-
-                String registeredEmail =
-                        preferences.getString("email", "");
-
-                if (!email.equalsIgnoreCase(registeredEmail)) {
-                    edtForgotEmail.setError("Email is not registered");
-                    edtForgotEmail.requestFocus();
-                }
-                else {
-                    Toast.makeText(
-                            ForgotpasswordActivity.this,
-                            "Recovery request accepted!",
-                            Toast.LENGTH_LONG
-                    ).show();
-
-                    Intent intent = new Intent(
-                            ForgotpasswordActivity.this,
-                            ResetpasswordActivity.class
-                    );
-
-                    intent.putExtra("email", email);
-                    startActivity(intent);
-                }
+                Intent intent = new Intent(this, ResetpasswordActivity.class);
+                intent.putExtra("email", email);
+                startActivity(intent);
             }
         });
 
         txtBackLogin.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    ForgotpasswordActivity.this,
-                    LoginActivity.class
-            );
-            startActivity(intent);
+            startActivity(new Intent(this, LoginActivity.class));
             finish();
         });
     }

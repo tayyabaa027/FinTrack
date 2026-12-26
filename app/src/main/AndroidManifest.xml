@@ -34,7 +34,10 @@
         <activity android:name=".ResetpasswordActivity" android:exported="false" />
         <activity android:name=".ForgotpasswordActivity" android:exported="false" />
         <activity android:name=".ProfileActivity" android:exported="false" />
-        <activity android:name=".DashboardActivity" android:exported="false" />
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FinTrack.Main" />
 
     </application>
 
