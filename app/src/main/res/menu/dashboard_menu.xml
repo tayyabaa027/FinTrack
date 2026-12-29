@@ -2,6 +2,7 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@+id/menuProfile" android:title="Profile" />
     <item android:id="@+id/menuTransactions" android:title="Transactions" />
+    <item android:id="@+id/menuSync" android:title="Sync now" />
     <item android:id="@+id/menuSettings" android:title="Settings" />
     <item android:id="@+id/menuLogout" android:title="Logout" />
 </menu>

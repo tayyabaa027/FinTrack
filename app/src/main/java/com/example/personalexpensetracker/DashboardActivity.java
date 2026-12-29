@@ -2,10 +2,13 @@ package com.example.personalexpensetracker;
 
 import android.content.Intent;
 import android.graphics.Color;
+import android.net.ConnectivityManager;
+import android.net.Network;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
@@ -23,8 +26,6 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.tabs.TabLayout;
-
-import java.util.ArrayList;
 
 // Main screen: toolbar, tabs and drawer around four sections
 public class DashboardActivity extends AppCompatActivity {
@@ -46,6 +47,15 @@ public class DashboardActivity extends AppCompatActivity {
     private DrawerLayout drawer;
     private NavigationView navigationView;
     private TabLayout tabs;
+
+    // Called when internet becomes available (also right away if already online)
+    private final ConnectivityManager.NetworkCallback networkCallback =
+            new ConnectivityManager.NetworkCallback() {
+                @Override
+                public void onAvailable(@NonNull Network network) {
+                    runOnUiThread(() -> SyncManager.sync(DashboardActivity.this));
+                }
+            };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,6 +107,10 @@ public class DashboardActivity extends AppCompatActivity {
                         () -> loadSection(tabs.getSelectedTabPosition()));
                 return false;
             }
+            if (id == R.id.navBrowser) {
+                startActivity(new Intent(this, BrowserActivity.class));
+                return false;
+            }
             if (id == R.id.navLogout) {
                 logout();
                 return false;
@@ -132,6 +146,27 @@ public class DashboardActivity extends AppCompatActivity {
         openSection(savedInstanceState == null
                 ? DASHBOARD
                 : savedInstanceState.getInt("section", DASHBOARD));
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // Reload the open section when new data arrives from the cloud
+        SyncManager.setDataListener(() -> {
+            if (!getSupportFragmentManager().isStateSaved()) {
+                loadSection(tabs.getSelectedTabPosition());
+            }
+        });
+        getSystemService(ConnectivityManager.class)
+                .registerDefaultNetworkCallback(networkCallback);
+    }
+
+    @Override
+    protected void onStop() {
+        getSystemService(ConnectivityManager.class)
+                .unregisterNetworkCallback(networkCallback);
+        SyncManager.setDataListener(null);
+        super.onStop();
     }
 
     private void keepClearOfSystemBars() {
@@ -215,7 +250,7 @@ public class DashboardActivity extends AppCompatActivity {
                 .setTitle("Delete all transactions?")
                 .setMessage("This cannot be undone.")
                 .setPositiveButton("Delete all", (dialog, which) -> {
-                    ExpenseStorage.saveExpenses(this, new ArrayList<>());
+                    ExpenseStorage.deleteAll(this);
                     loadSection(tabs.getSelectedTabPosition());
                 })
                 .setNegativeButton("Cancel", null)
@@ -237,6 +272,10 @@ public class DashboardActivity extends AppCompatActivity {
             openSection(PROFILE);
         } else if (id == R.id.menuTransactions) {
             openSection(TRANSACTIONS);
+        } else if (id == R.id.menuSync) {
+            SyncManager.sync(this, message ->
+                    Toast.makeText(getApplicationContext(), message,
+                            Toast.LENGTH_LONG).show());
         } else if (id == R.id.menuSettings) {
             showSettings();
         } else if (id == R.id.menuLogout) {

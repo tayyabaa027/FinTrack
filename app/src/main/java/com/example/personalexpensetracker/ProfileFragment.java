@@ -12,6 +12,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import java.text.DateFormat;
+import java.util.Date;
+
 public class ProfileFragment extends Fragment {
 
     @Nullable
@@ -30,6 +33,15 @@ public class ProfileFragment extends Fragment {
         TextView txtEmail = view.findViewById(R.id.txtProfileEmail);
         txtName.setText(preferences.getString("name", "User"));
         txtEmail.setText(preferences.getString("email", "Not available"));
+
+        long lastSync = requireContext()
+                .getSharedPreferences("FinTrackSync", Context.MODE_PRIVATE)
+                .getLong("last_" + ExpenseStorage.currentOwner(requireContext()), 0);
+        TextView txtLastSync = view.findViewById(R.id.txtLastSync);
+        txtLastSync.setText(lastSync == 0
+                ? "Not synced yet"
+                : "Last synced: " + DateFormat.getDateTimeInstance()
+                .format(new Date(lastSync)));
 
         DashboardActivity host = (DashboardActivity) requireActivity();
         view.findViewById(R.id.btnLogout)

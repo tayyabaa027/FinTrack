@@ -3,4 +3,11 @@
     <string name="app_name">FinTrack</string>
     <string name="drawer_open">Open navigation drawer</string>
     <string name="drawer_close">Close navigation drawer</string>
+
+    <!-- Paste your Firebase Realtime Database URL here, for example
+         https://fintrack-xxxx-default-rtdb.firebaseio.com -->
+    <string name="cloud_base_url" translatable="false"></string>
+
+    <!-- First page of the Mini Browser. You can put your own https website here. -->
+    <string name="home_url" translatable="false">file:///android_asset/index.html</string>
 </resources>

@@ -76,6 +76,15 @@
             android:background="@drawable/bg_card"
             android:layout_marginBottom="35dp"/>
 
+        <TextView
+            android:id="@+id/txtLastSync"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:gravity="center"
+            android:textColor="#607568"
+            android:textSize="13sp"/>
+
         <Button
             android:id="@+id/btnLogout"
             android:layout_width="match_parent"
